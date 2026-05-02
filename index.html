@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruth's Cake | Experiencia Gourmet</title>
+    <!-- Google Fonts para un toque premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+    :root {
+        --rojo: #E31E24;
+        --azul: #0054A6;
+        --azul-oscuro: #003366;
+        --blanco: #ffffff;
+        --fondo: #f8f9fa;
+        --text-dark: #1a1a1a;
+        --glass: rgba(255, 255, 255, 0.9);
+        --transicion: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Montserrat', sans-serif; background-color: #fdf5e6; color: var(--text-dark); line-height: 1.6; }
+    html { scroll-behavior: smooth; }
+
+    /* NAVBAR ESTILO CRISTAL */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 8%;
+        background: var(--azul);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 3px solid var(--rojo);
+    }
+    .logo-container { display: flex; align-items: center; gap: 15px; }
+    .logo-container img { 
+        width: 55px; 
+        height: 55px; 
+        border-radius: 50%; 
+        border: 2px solid var(--blanco);
+        transition: var(--transicion);
+    }
+    .logo-container img:hover { transform: rotate(360deg); }
+    .logo-container h1 {
+        font-family: 'Playfair Display', serif;
+        color: var(--blanco);
+        font-size: 1.8rem;
+        letter-spacing: 1px;
+    }
+
+/* BANDA MARQUEE */
+.marquee-strip {
+    overflow: hidden;
+    background: var(--rojo);
+    padding: 12px 0;
+    display: flex;
+}
+.marquee-track {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+}
+.marquee-track span {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: white;
+    padding: 0 20px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.marquee-track span.dot {
+    color: rgba(255,255,255,0.5);
+    padding: 0 4px;
+}
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+    /* HERO SECTION REFORMADO */
+    .hero-section {
+        height: 85vh;
+        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url('https://i.postimg.cc/NM6ZCyZL/Screenshot-20260429-135247-1.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed; /* Efecto Parallax */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        clip-path: ellipse(150% 100% at 50% 0%); /* Corte elegante inferior */
+    }
+    .hero-content { max-width: 800px; padding: 20px; animation: fadeIn 1.5s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-content h1 { 
+        font-family: 'Playfair Display', serif;
+        font-size: 3.5rem; 
+        color: var(--blanco);
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    }
+    .hero-content p { font-size: 1.2rem; color: #ddd; margin-bottom: 30px; font-weight: 300; }
+    
+    .btn-explorar {
+        padding: 15px 40px;
+        background: var(--rojo);
+        color: white;
+        text-decoration: none;
+        border-radius: 5px; /* Bordes más rectos para look premium */
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        transition: var(--transicion);
+        border: 2px solid transparent;
+    }
+    .btn-explorar:hover { 
+        background: transparent; 
+        border-color: var(--rojo);
+        transform: translateY(-5px);
+    }
+
+/* TÍTULO SECCIÓN */
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    text-align: center;
+    padding: 40px 5% 10px;
+    color: var(--text-dark);
+    position: relative;
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--rojo);
+    margin: 12px auto 0;
+    border-radius: 2px;
+}
+.category-panel p {
+ color: var(--gris); 
+ margin: 30px;
+}
+.category-panel img {
+  position: relative;
+  height: 52vh;
+  border-radius: 40%;
+  padding-left: 5px;
+  max-width: 600px;
+}
+/* STATS BAR */
+.stats-bar {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0;
+    background: #fdf5e6;
+    padding: 50px 8%;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.stat-item {
+    flex: 1;
+    text-align: center;
+    padding: 0 20px;
+    border-right: 1px solid rgba(0,0,0,0.1);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1;
+    margin-bottom: 8px;
+}
+.stat-label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+.stat-desc {
+    display: block;
+    font-size: 0.78rem;
+    color: #888;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .stats-bar { flex-direction: column; gap: 32px; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 32px; }
+    .stat-item:last-child { border-bottom: none; padding-bottom: 0; }
+}
+@media (max-width: 600px) {
+    .stats-bar { flex-direction: column; gap: 32px; }
+    .stat-item { 
+        border-right: none; 
+        border-bottom: 1px solid rgba(0,0,0,0.1); 
+        padding-bottom: 32px;
+        text-align: center; /* ← esto faltaba */
+        width: 100%;        /* ← y esto */
+    }
+    .stat-item:last-child { border-bottom: none; padding-bottom: 0; }
+}
+   /* Contenedor principal */
+.menu-container {
+    max-width: 800px;
+    margin: 20px auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Estilo de la pestaña (Título) */
+.category-item {
+    background: #fdf5e6; /* Un color crema suave */
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #d2691e;
+    overflow: hidden;
+}
+
+summary {
+    padding: 15px 20px;
+    list-style: none; /* Quita la flecha por defecto de HTML */
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #d2691e;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s;
+}
+
+summary:hover {
+    background: #faebd7;
+}
+
+/* Animación de la flechita/signo */
+.category-item[open] summary span {
+    transform: rotate(45deg); /* Se convierte en una X o gira al abrir */
+}
+.category-item a {
+  color: var(--gris);
+  text-decoration: none;
+  transition: 0,3s;
+}
+
+/* Espaciado del contenido interno */
+.category-content {
+    padding: 10px;
+    background: #fff;
+    border-top: 1px solid #eee;
+    
+}
+
+
+
+/* Agrega esto en tu <style> */
+.menu-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px;
+}
+
+.product-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: white;
+    border-radius: 12px;
+    padding: 14px;
+    text-decoration: none;
+    color: var(--text-dark);
+    border: 1px solid #eee;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    border-color: var(--rojo);
+}
+
+.product-img img {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-left: 0; /* quita el margin-left que pusiste antes */
+}
+
+.product-info h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text-dark);
+}
+
+.product-info p {
+    font-size: 0.82rem;
+    color: #888;
+    margin-bottom: 6px;
+}
+
+.price {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--rojo);
+}
+    /* SECCIÓN REDES SOCIALES */
+    .redes {
+        background: var(--azul-oscuro);
+        padding: 40px 5%;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+    .red-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: white;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: 0.3s;
+        opacity: 0.8;
+    }
+    .red-item:hover { opacity: 1; transform: scale(1.05); }
+    .red-item img { width: 30px; height: 30px; border-radius: 5px; }
+
+    /* FOOTER MINIMALISTA */
+    .minimal-footer {
+        padding: 50px 8%;
+        background: #111;
+        color: white;
+        text-align: center;
+    }
+    .footer-links { margin: 20px 0; }
+    .footer-links a { color: #888; text-decoration: none; margin: 0 15px; transition: 0.3s; }
+    .footer-links a:hover { color: var(--rojo); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+        .hero-content h1 { font-size: 2.2rem; }
+        .navbar { padding: 10px 5%; }
+        .logo-container h1 { font-size: 1.4rem; }
+    }
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.search-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+    font-size: 1.1rem;
+    min-width: 36px;
+    min-height: 36px;
+}
+.search-btn:hover { background: rgba(255,255,255,0.35); }
+
+.search-input {
+    width: 0;
+    opacity: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    transition: width 0.4s ease, opacity 0.4s ease, padding 0.4s ease;
+}
+.search-input.active {
+    width: 140px;
+    opacity: 1;
+    padding: 7px 12px;
+}
+.search-input::placeholder { color: rgba(255,255,255,0.6); }
+
+@media (max-width: 480px) {
+    .search-input.active { width: 110px; }
+    .logo-container h1 { white-space: nowrap; }
+}
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="https://i.postimg.cc/FKrRCD58/descarga-(3).jpg" alt="Ruth's Cake Logo">
+            <h1>Ruth's Cake</h1>
+            <div class="search-box">
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar plato...">
+        <button class="search-btn" onclick="toggleSearch()">🔍</button>
+    </div>
+        </div>
+    </nav>
+<div class="marquee-strip">
+    <div class="marquee-track">
+        <span>Ruth's Cake</span><span class="dot">✦</span><span>Panadería</span><span class="dot">✦</span>
+        <span>Repostería</span><span class="dot">✦</span> <span>Pizzería</span><span class="dot">✦</span><span>Restaurat</span><span class="dot">✦</span>
+        <!-- repite los mismos dos veces para que el loop sea continuo -->
+    </div>
+</div>
+    <header id="inicio" class="hero-section">
+        <div class="hero-content">
+            <h1>Sabor Inigualable en Cada Bocado</h1>
+            <p>La excelencia de la repostería y cocina gourmet llega a tu puerta en Upata.</p>
+            <a href="#categorias" class="btn-explorar">Descubrir Menú</a>
+        </div>
+    </header>
+ <section id="categorias" class="category-panel">
+       <br><h2 class="section-title">Nuestra historia y Pasion por la repostería</h2>
+       <p>Ruth's Cake nació de un sueño sencillo pero poderoso: crear un 
+lugar donde la calidad no se negocia y cada preparación se 
+hace con dedicación. Desde nuestros primeros días, nos 
+comprometimos a utilizar ingredientes frescos y recetas 
+tradicionales</p><br>
+<p>Hoy, somos más que una panadería y restaurant. Somos un 
+espacio donde se reúnen amigos, familias y amantes de la 
+buena comida para compartir momentos especiales y crear 
+recuerdos inolvidables</p>
+<img src="https://i.postimg.cc/FzDRwNCP/Screenshot-20260502-183428-1.jpg">
+ </section>
+ <!-- SECCIÓN ESTADÍSTICAS -->
+<section class="stats-bar">
+    <div class="stat-item">
+        <span class="stat-num">10+</span>
+        <span class="stat-label">Años de experiencia</span>
+        <span class="stat-desc">Creciendo y perfeccionando nuestros sabores</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-num">500+</span>
+        <span class="stat-label">Clientes satisfechos</span>
+        <span class="stat-desc">Familias que confían en nosotros diariamente</span>
+    </div>
+    <div id="alinear" class="stat-item">
+        <span class="stat-num">100%</span>
+        <span id="" class="stat-label">Ingredientes frescos</span>
+        <span class="stat-desc">Cada día, sin excepciones</span>
+    </div>
+</section>
+    <section id="categorias" class="category-panel">
+       <br><h2 class="section-title">Nuestras Especialidades</h2>
+      
+         <!-- Sección de Menú Desplegable -->
+<div class="menu-container">
+
+    <!-- Categoría: Almuerzos -->
+    <details class="category-item">
+        <summary>Almuerzos<span>+</span></summary>
+        <div class="category-content">
+            <div class="menu-grid">
+                <!-- Aquí van tus "botones estilo tabla" -->
+                <a href="https://wa.me/584261827270?text=Pedido:%20Almuerzo%201" class="product-card">
+                    <div class="product-img"><img src="https://i.postimg.cc/fLqB5dfC/Screenshot-20260429-135210-1.jpg" alt="Pollo" width="100px"></div>
+                    <div class="product-info">
+                        <h3>1 Pollo completo</h3>
+                        <h5>(Horneado, Asado o a la Broaster)</h5>
+                        <p>+Arroz +papa fritas + refresco 1L +postre</p>
+                        <span class="price">$15.00</span>
+                    </div>
+                </a>
+                <a href="https://wa.me/584261827270?text=Pedido:%20combo%203%20Arroz%20chino" class="product-card">
+                    <div class="product-img"><img src="https://i.postimg.cc/fLqB5dfC/Screenshot-20260429-135210-1.jpg" alt="Arroz" width="100px"></div>
+                    <div class="product-info">
+                        <h3>3 Arroz chino</h3>
+                        <h5>Con Pollo a la Broaster</h5>
+                        <p>+ ensalada+postre + refresco 1L</p>
+                        <span class="price">$12.00</span>
+                    </div>
+                </a>
+                <a href="https://wa.me/584261827270?text=Pedido:%20combo%203%20parrillas%20salteadas" class="product-card">
+                    <div class="product-img"><img src="https://i.postimg.cc/fLqB5dfC/Screenshot-20260429-135210-1.jpg" alt="Pollo" width="100px"></div>
+                    <div class="product-info">
+                        <h3>3 Parrillas Salteadas</h3>
+                        <p>+ Arroz + papa fritas + postre + resfresco 1L</p>
+                        <span class="price">$12.00</span>
+                    </div>
+                </a>
+                <a href="https://wa.me/584261827270?text=Pedido:%203%20clue%20house" class="product-card">
+                    <div class="product-img"><img src="https://i.postimg.cc/fLqB5dfC/Screenshot-20260429-135210-1.jpg" alt="Pollo" width="100px"></div>
+                    <div class="product-info">
+                        <h3>3 clue house</h3>
+                        <h5>Con Pollo</h5>
+                        <p> +papa fritas + refresco 1L +postre</p>
+                        <span class="price">$12.00</span>
+                    </div>
+                </a>
+                <a href="https://wa.me/584261827270?text=Pedido:%20Combo%203%20Hamburguesas%20Especiales" class="product-card">
+                    <div class="product-img"><img src="https://i.postimg.cc/fLqB5dfC/Screenshot-20260429-135210-1.jpg" alt="Pollo" width="100px"></div>
+                    <div class="product-info">
+                        <h3>3 Hamburguesas</h3>
+                        <h5>Especiales</h5>
+                        <p>+papa fritas + 1 pizza pequeña + refresco 1L +postre</p>
+                        <span class="price">$12.00</span>
+                    </div>
+                </a>
+                <a href="https://wa.me/584261827270?text=Pedido:%20Combo%20de%203%20pastichos" class="product-card">
+                    <div class="product-img"><img src="https://i.postimg.cc/fLqB5dfC/Screenshot-20260429-135210-1.jpg" alt="Pollo" width="100px"></div>
+                    <div class="product-info">
+                        <h3>3 Pastichos</h3>
+                        <h5>Racion de pan</h5>
+                        <p> + postre + refresco 1L </p>
+                        <span class="price">$12.00</span>
+                    </div>
+                </a>
+                <a href="https://wa.me/584261827270?text=Pedido:%20Combo%203/4%20de%20pollo" class="product-card">
+                    <div class="product-img"><img src="https://i.postimg.cc/fLqB5dfC/Screenshot-20260429-135210-1.jpg" alt="Pollo" width="100px"></div>
+                    <div class="product-info">
+                        <h3>3/4 Pollo</h3>
+                        <h5>Con papas fritas</h5>
+                        <p>+ Arepitas + Ensalada + postre + resfresco 1L</p>
+                        <span class="price">$12.00</span>
+                    </div>
+                </a>
+                <!-- Repite para más platos -->
+            </div>
+        </div>
+    </details>
+
+    <!-- Categoría: Repostería -->
+    <details class="category-item">
+        <summary>Tortas y Dulces <span>+</span></summary>
+        <div class="category-content">
+            <div class="menu-grid">
+                <a href="https://wa.me/584261827270?text=Pedido:%20Torta" class="product-card">
+                    <div class="product-img"><img src="https://i.postimg.cc/NM6ZCyZL/Screenshot-20260429-135247-1.jpg" alt="Torta"></div>
+                    <div class="product-info">
+                        <h3>Torta de Chocolate</h3>
+                        <p>Rellena con fudge y lluvia de chocolate</p>
+                        <span class="price">$15.00</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </details>
+
+</div>
+        </div>
+    </section>
+
+    <section class="redes">
+        <a href="#" class="red-item">
+            <img src="https://i.postimg.cc/nc3zCNsr/descarga-(4).jpg" alt="FB">
+            <span>/RuthsCakeUpata</span>
+        </a>
+        <a href="#" class="red-item">
+            <img src="https://i.postimg.cc/yYGKqKgF/descarga-(5).jpg" alt="IG">
+            <span>@ruthscake.oficialve</span>
+        </a>
+        <a href="#" class="red-item">
+            <img src="https://i.postimg.cc/L50cMkXn/descarga.png" alt="TT">
+            <span>@ruthscake</span>
+        </a>
+    </section>
+
+    <footer class="minimal-footer">
+        <p>&copy; 2026 Ruth's Cake - Calidad Premium en Upata</p>
+        <div class="footer-links">
+            <a href="terminos.html">Privacidad</a>
+            <a href="terminos.html">Términos</a>
+            <a href="https://wa.me/584261827270" style="color: #25D366; font-weight: bold;">WhatsApp Directo</a>
+        </div>
+    </footer>
+<script>
+  
+document.addEventListener('DOMContentLoaded', () => {
+
+    function filterProducts(query) {
+        const cards = document.querySelectorAll('.product-card');
+        const q = query.toLowerCase().trim();
+
+        cards.forEach(card => {
+            const nombre = card.querySelector('h3')?.textContent.toLowerCase() || '';
+            const desc = card.querySelector('p')?.textContent.toLowerCase() || '';
+            const coincide = nombre.includes(q) || desc.includes(q);
+            card.style.display = coincide ? 'flex' : 'none';
+        });
+
+        document.querySelectorAll('.category-item').forEach(cat => {
+            const visibles = [...cat.querySelectorAll('.product-card')]
+                .filter(c => c.style.display !== 'none');
+            if (q === '') {
+                cat.removeAttribute('open');
+            } else {
+                cat.open = visibles.length > 0; 
+                // Scroll automático hacia la categoría que abrió
+if (visibles.length > 0) {
+    setTimeout(() => {
+        cat.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 300); // espera 300ms para que el details abra primero
+}
+            }
+        });
+    }
+
+    window.toggleSearch = function() {
+        const input = document.getElementById('searchInput');
+        const titulo = document.querySelector('.logo-container h1');
+
+        input.classList.toggle('active');
+
+        if (input.classList.contains('active')) {
+            input.focus();
+            titulo.style.opacity = '0';
+            titulo.style.width = '0';
+            titulo.style.overflow = 'hidden';
+            titulo.style.transition = 'opacity 0.3s ease, width 0.3s ease';
+        } else {
+            input.value = '';
+            filterProducts('');
+            titulo.style.opacity = '1';
+            titulo.style.width = '';
+            titulo.style.overflow = '';
+        }
+    }
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+        filterProducts(e.target.value);
+    });
+
+    document.querySelectorAll('.category-item').forEach(item => {
+        item.addEventListener('toggle', () => {
+            if (item.open) {
+                document.querySelectorAll('.category-item').forEach(other => {
+                    if (other !== item) other.removeAttribute('open');
+                });
+            }
+        });
+    });
+
+});
+</script>
+</body>
+</html>
